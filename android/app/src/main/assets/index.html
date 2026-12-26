@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' https: data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snowman Launcher</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="snowflake">❄</div>
+      <div>
+        <p class="eyebrow">MINECRAFT INSTANCE MANAGER</p>
+        <h1>Snowman Launcher</h1>
+        <p class="sub">A simple home for your Minecraft instances.</p>
+      </div>
+      <div class="header-tools">
+        <button id="settingsBtn" class="settings-button" type="button" aria-expanded="false" aria-controls="settingsPanel">⚙ Settings</button>
+        <section id="settingsPanel" class="settings-panel" hidden aria-label="Launcher settings">
+          <div class="settings-title"><b>Snowman Settings</b><button id="closeSettingsBtn" class="close-settings" type="button" aria-label="Close settings">×</button></div>
+          <label class="music-toggle" for="musicEnabled"><input id="musicEnabled" type="checkbox" checked> <span>Background music</span></label>
+          <p class="hint">Winter, Christmas and New Year instrumentals</p>
+          <label for="musicTrack">Music playlist</label>
+          <select id="musicTrack">
+            <option value="playlist">All winter songs (shuffle)</option>
+            <option value="christmas">Christmas Bells</option>
+            <option value="newyear">New Year Sparkle</option>
+            <option value="winter">Quiet Winter</option>
+          </select>
+          <label for="musicVolume">Music volume</label>
+          <input id="musicVolume" type="range" min="0" max="100" value="28">
+          <p id="musicStatus" class="hint" aria-live="polite">Music is on.</p>
+        </section>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="panel">
+        <span class="tag">GUEST · OFFLINE PROFILE</span>
+        <h2>Play as a guest</h2>
+        <p>Choose your Minecraft Java username. No Microsoft sign-in is needed to import the game or select an offline guest profile.</p>
+        <label for="username">Username</label>
+        <input id="username" maxlength="16" placeholder="Your username" autocomplete="off">
+        <button id="guestBtn" class="primary">Continue as guest</button>
+        <p id="guestStatus" class="status" aria-live="polite"></p>
+      </article>
+
+      <article class="panel">
+        <span class="tag">ACCOUNT OPTIONS</span>
+        <h2>Sign in with Google</h2>
+        <p>Choose a saved Google account in Google’s official account picker. Snowman never asks for your Google password.</p>
+        <button class="google-button" id="googleBtn" type="button">
+          <span class="google-mark" aria-hidden="true">G</span>
+          <span>Sign in with Google</span>
+        </button>
+        <p id="googleStatus" class="hint" aria-live="polite">Continue with your Google account. The secure Google sign-in page opens in your browser.</p>
+        <details class="google-setup" id="googleSetup">
+          <summary>First-time Google setup</summary>
+          <p class="hint">Snowman needs its own Google OAuth Desktop app Client ID. This is app setup information, not your Gmail password.</p>
+          <label for="googleClientId">Google Client ID</label>
+          <input id="googleClientId" type="text" placeholder="...apps.googleusercontent.com" autocomplete="off" spellcheck="false">
+          <label for="googleClientSecret">Google Client Secret (from the Desktop app credentials JSON)</label>
+          <input id="googleClientSecret" type="password" placeholder="Paste the client_secret value" autocomplete="off" spellcheck="false">
+          <p class="hint">For this OAuth token exchange, Google requires the Client Secret value included in the Desktop app credentials file. Snowman saves it only in its local app settings. Never paste your Gmail password here.</p>
+        </details>
+        <div class="line"></div>
+        <p><b>Microsoft sign-in is optional.</b> Guest Mode uses the username you entered for an offline profile. Official Minecraft online services and premium servers still require Microsoft authentication.</p>
+        <button class="secondary" id="microsoftBtn" type="button">Sign in with Microsoft</button>
+        <p id="microsoftStatus" class="hint" aria-live="polite">Use the Microsoft account that owns Minecraft: Java Edition. Snowman will show your Minecraft username after verification.</p>
+        <details class="google-setup" id="microsoftSetup">
+          <summary>First-time Microsoft setup</summary>
+          <p class="hint">Create an app registration in Microsoft Entra. Choose personal Microsoft accounts, enable public client/device-code flow, then paste its Application (client) ID here. No client secret is used.</p>
+          <label for="microsoftClientId">Microsoft Application (client) ID</label>
+          <input id="microsoftClientId" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" spellcheck="false">
+        </details>
+      </article>
+    </section>
+
+    <section class="panel import-panel">
+      <div class="import-head">
+        <div>
+          <span class="tag">INSTANCE IMPORTER</span>
+          <h2>Import an exported instance</h2>
+          <p>Choose your exported ZIP. Snowman checks the version and extracts the instance into its own folder. It never opens Quantum Launcher.</p>
+        </div>
+        <div class="cube">▧</div>
+      </div>
+      <button id="importBtn" class="primary">Choose exported ZIP</button>
+      <p id="importStatus" class="status" aria-live="polite">No instance imported yet.</p>
+      <div id="launchArea" class="launch-area" hidden>
+        <div>
+          <b id="importedVersion">Imported Minecraft version</b>
+          <p id="launchStatus" class="hint" aria-live="polite">Your instance is installed in Snowman.</p>
+        </div>
+        <div class="launch-actions">
+          <label for="launchLoader">Launch profile</label>
+          <select id="launchLoader">
+            <option value="vanilla">Vanilla 1.21.4</option>
+            <option value="fabric">Fabric 1.21.4</option>
+          </select>
+          <button id="launchBtn" class="launch-button" type="button">▶ Launch</button>
+        </div>
+      </div>
+      <div class="notice">
+        <b>Version compatibility notice</b>
+        <p>Snowman supports Minecraft Java 1.21.4 (WINTER) only. Other versions are rejected.</p>
+      </div>
+    </section>
+
+
+
+    <section class="panel loader-panel" id="modLoaders">
+      <div class="import-head">
+        <div>
+          <span class="tag">MOD LOADER MANAGER</span>
+          <h2>Install mod loaders</h2>
+          <p>Install a loader into your imported WINTER instance so compatible mods can load when Minecraft starts.</p>
+        </div>
+        <div class="cube">⚙</div>
+      </div>
+      <div class="content-controls">
+        <div>
+          <label for="loaderInstance">Minecraft instance</label>
+          <select id="loaderInstance"><option value="">Detecting WINTER…</option></select>
+        </div>
+        <div>
+          <label for="loaderChoice">Mod loader</label>
+          <select id="loaderChoice">
+            <option value="fabric">Fabric (recommended for Iris)</option>
+            <option value="forge" disabled>Forge (not available yet)</option>
+            <option value="neoforge" disabled>NeoForge (not available yet)</option>
+          </select>
+        </div>
+      </div>
+      <button id="installLoaderBtn" class="primary loader-install" type="button">Install selected loader</button>
+      <p id="loaderStatus" class="status" aria-live="polite">Fabric is ready to install for Minecraft 1.21.4.</p>
+      <div class="notice">
+        <b>Important</b>
+        <p>Fabric is the first supported loader. Your original imported Minecraft metadata is kept unchanged. Forge and NeoForge are shown as unavailable until their launch profiles are implemented.</p>
+      </div>
+    </section>
+
+    <section class="panel content-panel" id="contentBrowser">
+      <div class="import-head">
+        <div>
+          <span class="tag">BUILT-IN CONTENT BROWSER</span>
+          <h2>Mods, shaders & packs</h2>
+          <p>Snowman detects your imported Minecraft version and installs downloads into that instance's own .minecraft folder.</p>
+        </div>
+        <div class="cube">✦</div>
+      </div>
+      <div class="content-controls">
+        <div>
+          <label for="contentInstance">Install into Minecraft folder</label>
+          <select id="contentInstance">
+            <option value="">Detecting imported Minecraft versions…</option>
+          </select>
+        </div>
+        <div>
+          <label for="contentSource">Source</label>
+          <select id="contentSource">
+            <option value="modrinth">Modrinth</option>
+            <option value="curseforge">CurseForge</option>
+          </select>
+        </div>
+        <div>
+          <label for="contentType">Content type</label>
+          <select id="contentType">
+            <option value="mod">Mods (Iris and more)</option>
+            <option value="shader">Shader packs</option>
+            <option value="resourcepack">Resource packs</option>
+            <option value="modpack">Modpacks</option>
+          </select>
+        </div>
+      </div>
+      <div class="search-row">
+        <input id="contentQuery" type="search" maxlength="100" placeholder="Search mods, Iris, shaders, packs…">
+        <button id="contentSearchBtn" class="primary" type="button">Search</button>
+      </div>
+      <p id="contentStatus" class="status" aria-live="polite">Detecting your imported Minecraft folder…</p>
+      <div id="contentResults" class="content-results" aria-live="polite"></div>
+      <details class="google-setup" id="curseForgeSetup">
+        <summary>CurseForge API key setup (optional)</summary>
+        <p class="hint">CurseForge requires an API key for app integrations. Create one in the official developer console, then save it here. It stays in Snowman's local settings.</p>
+        <label for="curseForgeKey">CurseForge API key</label>
+        <input id="curseForgeKey" type="password" placeholder="Paste your CurseForge API key" autocomplete="off">
+        <div class="key-actions">
+          <button id="saveCurseForgeKey" class="secondary" type="button">Save API key</button>
+          <button id="clearCurseForgeKey" class="secondary" type="button">Remove key</button>
+        </div>
+        <p id="curseForgeKeyStatus" class="hint" aria-live="polite">No key saved.</p>
+      </details>
+      <div class="notice">
+        <b>Compatibility notes</b>
+        <p>Snowman filters results for Minecraft 1.21.4. Mods need a matching mod loader. Install Fabric above before adding Fabric mods such as Iris. Shader packs go in shaderpacks and require a shader mod such as Iris to appear in-game. Automatic modpack activation is not included yet. Back up your instance before adding content.</p>
+      </div>
+    </section>
+
+    <section class="panel touch-panel" id="touchControlsPanel">
+      <div class="import-head">
+        <div>
+          <span class="tag">TOUCH LAYOUT</span>
+          <h2>Pojav-style controls</h2>
+          <p>A preview of the floating, translucent Minecraft touch buttons planned for gameplay on tablets.</p>
+        </div>
+        <div class="cube">⌖</div>
+      </div>
+      <div class="pojav-preview" aria-label="Preview of a Minecraft touchscreen control layout">
+        <div class="preview-top"><span>SNOWMAN · TOUCH PROFILE</span><span>1.21.4</span></div>
+        <div class="preview-left">
+          <div class="move-pad">
+            <span class="pad-key pad-up">▲</span>
+            <span class="pad-key pad-left">◀</span>
+            <span class="pad-key pad-down">▼</span>
+            <span class="pad-key pad-right">▶</span>
+            <span class="pad-center">●</span>
+          </div>
+          <span class="control-caption">MOVE</span>
+        </div>
+        <div class="preview-right">
+          <span class="floating-key key-sneak">SNEAK</span>
+          <span class="floating-key key-jump">JUMP</span>
+          <span class="floating-key key-inventory">INV</span>
+          <span class="floating-key key-chat">CHAT</span>
+          <span class="floating-key key-action">MINE</span>
+        </div>
+        <div class="preview-hotbar"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+      </div>
+      <p class="hint touch-note">Layout preview only. These buttons are not connected to Minecraft yet because the Android game runtime and input bridge still need to be implemented.</p>
+    </section>
+
+    <footer>Snowman Launcher · Build 0.4.0 · 1.21.4 + content browser</footer>
+  </main>
+  <script src="mobile-bridge.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

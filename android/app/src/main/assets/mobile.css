@@ -1,0 +1,46 @@
+:root { color-scheme: dark; }
+html, body { min-height:100%; overscroll-behavior-y:contain; -webkit-tap-highlight-color:transparent; }
+body { font-size:16px; }
+.shell { width:100%; max-width:720px; padding:calc(18px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom)); }
+header { gap:12px; margin-bottom:18px; }
+.snowflake { width:48px; height:48px; border-radius:15px; font-size:29px; flex:0 0 auto; }
+h1 { font-size:25px; }
+h2 { font-size:19px; }
+.grid { grid-template-columns:1fr; gap:12px; }
+.panel { padding:17px; border-radius:15px; }
+input, select, button { min-height:48px; font-size:16px; }
+button { touch-action:manipulation; }
+label { font-size:14px; }
+.header-tools { margin-left:auto; }
+.settings-button { min-height:44px; }
+.settings-panel { position:fixed; top:calc(12px + env(safe-area-inset-top)); left:12px; right:12px; width:auto; z-index:20; }
+.launch-area { display:flex; flex-direction:column; align-items:stretch; }
+.launch-actions { display:flex; flex-direction:column; align-items:stretch; }
+.launch-actions select, .launch-button { width:100%; }
+.content-controls, .content-results { grid-template-columns:1fr; }
+.search-row { flex-direction:column; }
+.search-row button { width:100%; }
+.android-preview-note { margin-top:16px; padding:12px; border:1px solid #8b713b; border-radius:10px; background:#342b1c66; color:#f2d59b; font-size:13px; line-height:1.45; }
+.google-button:disabled, button:disabled { opacity:.45; }
+/* Keep features that require desktop-only authentication/runtime APIs out of this preview. */
+.grid > article:nth-child(2), #modLoaders, #contentBrowser { display:none !important; }
+
+/* Pojav-inspired floating touch-control layout preview */
+.touch-panel { margin-top:18px; }
+.pojav-preview { position:relative; height:310px; overflow:hidden; border:1px solid #526273; border-radius:13px; background:linear-gradient(145deg,#263b4c,#101923 70%); box-shadow:inset 0 0 35px #0008; user-select:none; }
+.preview-top { position:absolute; top:10px; left:12px; right:12px; display:flex; justify-content:space-between; color:#b8c9d7; font-size:9px; letter-spacing:1.2px; font-weight:800; }
+.preview-left { position:absolute; left:18px; top:64px; width:142px; height:160px; }
+.move-pad { position:relative; width:132px; height:132px; border-radius:50%; background:#dce8f2; background:radial-gradient(circle,#dce8f21c 0 42%,#dce8f20c 43% 68%,transparent 69%); border:1px solid #dce8f244; }
+.pad-key,.pad-center { position:absolute; display:grid; place-items:center; color:#f2f7fb; background:#e9f3fc35; border:1px solid #f0f7ff65; box-shadow:0 2px 8px #0005; text-shadow:0 1px 2px #000; }
+.pad-key { width:38px; height:38px; border-radius:10px; font-size:16px; }
+.pad-up { left:47px; top:1px; }.pad-left { left:3px; top:47px; }.pad-down { left:47px; bottom:1px; }.pad-right { right:3px; top:47px; }
+.pad-center { left:48px; top:48px; width:36px; height:36px; border-radius:50%; font-size:12px; }
+.control-caption { display:block; width:132px; margin-top:8px; text-align:center; color:#aebdca; font-size:9px; letter-spacing:1.5px; font-weight:800; }
+.preview-right { position:absolute; right:14px; top:58px; width:166px; height:164px; }
+.floating-key { position:absolute; display:grid; place-items:center; color:#fff; font-size:9px; font-weight:800; letter-spacing:.4px; background:#dce8f238; border:1px solid #f0f7ff75; border-radius:50%; box-shadow:0 3px 9px #0007; text-shadow:0 1px 2px #000; }
+.key-jump { right:8px; top:53px; width:58px; height:58px; background:#a8d9ee55; }.key-sneak { right:77px; top:83px; width:43px; height:43px; }.key-inventory { right:0; top:0; width:42px; height:42px; }.key-chat { right:84px; top:17px; width:37px; height:37px; }.key-action { right:72px; bottom:0; width:49px; height:49px; background:#e3b66b55; }
+.preview-hotbar { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); display:flex; gap:3px; padding:4px; border:1px solid #eaf4fc66; border-radius:6px; background:#0a111b9c; }
+.preview-hotbar span { display:grid; place-items:center; width:22px; height:23px; border:1px solid #b8c7d555; border-radius:3px; color:#eaf4fc; font-size:10px; background:#dce8f21b; }
+.preview-hotbar span:first-child { outline:2px solid #e9f5ff; background:#dce8f244; }
+.touch-note { margin-top:10px; line-height:1.45; }
+@media (min-width:600px) { .pojav-preview { height:360px; }.preview-left { left:8%; top:88px; transform:scale(1.15); transform-origin:top left; }.preview-right { right:9%; top:78px; transform:scale(1.15); transform-origin:top right; }.preview-hotbar span { width:30px; height:29px; } }
